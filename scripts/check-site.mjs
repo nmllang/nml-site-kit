@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 
 const IGNORE_DIRS = new Set(['.git', 'node_modules', 'dist', 'site-kit', '.vitepress']);
 const PAGE_DIRS = ['content', 'docs', 'versions'];
@@ -110,7 +111,7 @@ export function checkSite(root) {
   return errors;
 }
 
-if (process.argv[1] && import.meta.url === `file://${path.resolve(process.argv[1])}`) {
+if (process.argv[1] && pathToFileURL(path.resolve(process.argv[1])).href === import.meta.url) {
   const errors = checkSite(process.argv[2] || process.cwd());
   if (errors.length) {
     console.error(errors.join('\n'));
