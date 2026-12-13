@@ -1,0 +1,9 @@
+{
+  "name": "nml-site-kit",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test scripts/*.test.mjs",
+    "check": "node scripts/check-site.mjs"
+  }
+}
