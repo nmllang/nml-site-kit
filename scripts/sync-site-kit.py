@@ -37,7 +37,7 @@ def main() -> int:
     target = Path.cwd() / "site-kit"
     try:
         sync(source, target)
-    except ValueError as exc:
+    except (ValueError, OSError) as exc:
         print(f"sync-site-kit: {exc}", file=sys.stderr)
         return 1
     print(f"sync-site-kit: copied {source} -> {target}")
