@@ -25,6 +25,9 @@ sync(Path("../nml-site-kit"), Path("site-kit"))
 - `scripts/sync-site-kit.py`：同步入口；提供 `sync()`、`source_sha()` 和命令行 `main()`，把工具包复制到消费方。
 - `scripts/sync_site_kit.py`：Python 导入兼容层。因连字符不能出现在模块名中，测试与 Python 调用方通过 `sync_site_kit` 导入，再转调上面的脚本。
 - `scripts/sync_site_kit_test.py`：`sync()` 的单元测试，覆盖真实文件复制与目标 `SOURCE_SHA` 写入。
+- `scripts/build-site-meta.py`：sitemap / 搜索索引生成器。
+- `scripts/build_site_meta.py`：import shim，转出 `build_meta` / `parse_meta`。
+- `scripts/build_site_meta_test.py`：`build_meta()` 的单元测试。
 - `requirements.txt`：MkDocs 站点构建依赖（含 Material 主题、版本管理和扩展）。
 - `.gitattributes`：统一 LF 换行，避免复制后跨平台产生无关 diff。
 
