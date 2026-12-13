@@ -1,0 +1,58 @@
+/* 门户页布局。依赖 spec.css 提供的 --brand/--surface/--hairline/--text 变量。 */
+.hero {
+  padding: 3rem 1.5rem;
+  background: var(--surface-alt);
+  border-bottom: 1px solid var(--hairline);
+  text-align: center;
+}
+
+.hero h1 {
+  margin: 0 0 0.5rem;
+  color: var(--text);
+}
+
+.hero p {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1rem;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+.card {
+  display: block;
+  padding: 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: 8px;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.card:hover {
+  border-color: var(--brand);
+}
+
+.card h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.1rem;
+}
+
+.card p {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+footer,
+.footer {
+  padding: 1.5rem;
+  border-top: 1px solid var(--hairline);
+  color: var(--text-muted);
+  text-align: center;
+}

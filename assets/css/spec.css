@@ -1,0 +1,106 @@
+/* NML 规范站点共享样式。颜色由主题脚本（?theme=）或系统偏好驱动。 */
+:root {
+  --brand: #2f6feb;
+  --surface: #ffffff;
+  --surface-alt: #f6f8fa;
+  --hairline: #d8dee4;
+  --text: #1f2328;
+  --text-muted: #57606a;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --brand: #6ea8ff;
+    --surface: #0d1117;
+    --surface-alt: #161b22;
+    --hairline: #30363d;
+    --text: #e6edf3;
+    --text-muted: #8b949e;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --brand: #6ea8ff;
+  --surface: #0d1117;
+  --surface-alt: #161b22;
+  --hairline: #30363d;
+  --text: #e6edf3;
+  --text-muted: #8b949e;
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  --brand: #2f6feb;
+  --surface: #ffffff;
+  --surface-alt: #f6f8fa;
+  --hairline: #d8dee4;
+  --text: #1f2328;
+  --text-muted: #57606a;
+  color-scheme: light;
+}
+
+html {
+  background: var(--surface);
+}
+
+body {
+  margin: 0;
+  background: var(--surface);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  line-height: 1.6;
+}
+
+a {
+  color: var(--brand);
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--hairline);
+}
+
+code,
+pre {
+  background: var(--surface-alt);
+  border: 1px solid var(--hairline);
+  border-radius: 4px;
+}
+
+code {
+  padding: 0.1em 0.3em;
+}
+
+pre {
+  padding: 0.8em 1em;
+  overflow-x: auto;
+}
+
+pre code {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 0.4em 0.6em;
+  border: 1px solid var(--hairline);
+}
+
+th {
+  background: var(--surface-alt);
+}
+
+.md-typeset h1,
+.md-typeset h2,
+.md-typeset h3 {
+  color: var(--text);
+}

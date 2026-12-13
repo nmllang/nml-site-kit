@@ -1,0 +1,17 @@
+site_name: NML Specification
+theme:
+  name: material
+  features: [navigation.tabs, navigation.top, search.highlight]
+markdown_extensions:
+  - attr_list
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.superfences
+  - fenced_code
+extra_css:
+  - assets/css/spec.css
+extra_javascript:
+  - https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js
+  - assets/js/theme.js
+plugins:
+  - search
