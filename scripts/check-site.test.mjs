@@ -18,6 +18,10 @@ function fixture(files) {
   return root;
 }
 
+function cliPath() {
+  return fileURLToPath(new URL('./check-site.mjs', import.meta.url));
+}
+
 test('reports missing bilingual mirror when translation is not disabled', () => {
   const root = fixture({ 'content/index.md': '# NML\n' });
   const errors = checkSite(root);
@@ -57,9 +61,25 @@ test('CLI prints ok and exits zero for a clean site', () => {
   const root = fixture({
     'content/index.md': '---\ntranslation: false\n---\n# NML\n',
   });
-  const cli = fileURLToPath(new URL('./check-site.mjs', import.meta.url));
-  const result = spawnSync(process.execPath, [cli, root], { encoding: 'utf8' });
+  const result = spawnSync(process.execPath, [cliPath(), root], { encoding: 'utf8' });
   assert.equal(result.status, 0);
   assert.match(result.stdout, /check-site: ok/);
+  rmSync(root, { recursive: true, force: true });
+});
+
+test('accepts complete bilingual site with absolute /en link', () => {
+  const root = fixture({
+    'content/index.md': '# NML\n\n[en](/en/index.md)\n',
+    'content/en/index.md': '# NML\n',
+  });
+  assert.deepEqual(checkSite(root), []);
+  rmSync(root, { recursive: true, force: true });
+});
+
+test('CLI exits non-zero and reports violations', () => {
+  const root = fixture({ 'content/index.md': '# NML\n' });
+  const result = spawnSync(process.execPath, [cliPath(), root], { encoding: 'utf8' });
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /missing language mirror/);
   rmSync(root, { recursive: true, force: true });
 });

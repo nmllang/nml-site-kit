@@ -11,6 +11,10 @@ const REDACTION_REASONS = new Set([
   'member-email', 'org-name', 'invite-token', 'api-endpoint',
 ]);
 
+function toPosix(value) {
+  return value.split(path.sep).join('/');
+}
+
 function walk(dir, acc = []) {
   if (!existsSync(dir)) return acc;
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
@@ -51,31 +55,55 @@ function frontmatter(text) {
   );
 }
 
+function existsCandidate(abs) {
+  return existsSync(abs) || existsSync(`${abs}.md`) || existsSync(path.join(abs, 'index.md'));
+}
+
+function mirrorPath(root, rel) {
+  const parts = rel.split('/');
+  const top = parts[0];
+  const rest = parts.slice(1);
+  const mirrorRel = rest[0] === 'en'
+    ? [top, ...rest.slice(1)].join('/')
+    : [top, 'en', ...rest].join('/');
+  return path.join(root, mirrorRel);
+}
+
 function targetExists(link, page, root) {
   const clean = link.split('#')[0].split('?')[0];
-  if (!clean || /^(https?:|mailto:)/.test(clean)) return true;
+  if (!clean || /^(https?:|mailto:)/.test(clean) || clean.startsWith('//')) return true;
   if (clean.startsWith('/')) {
-    const abs = path.join(root, clean.replace(/^\/+/, ''));
-    return existsSync(abs) || existsSync(`${abs}.md`) || existsSync(path.join(abs, 'index.md'));
+    const rel = clean.replace(/^\/+/, '');
+    return PAGE_DIRS.some(dir => existsCandidate(path.join(root, dir, rel)));
   }
-  const abs = path.resolve(path.dirname(page), clean);
-  return existsSync(abs) || existsSync(`${abs}.md`) || existsSync(path.join(abs, 'index.md'));
+  return existsCandidate(path.resolve(path.dirname(page), clean));
 }
 
 function checkManifest(root, errors) {
   const manifest = path.join(root, 'assets', 'manifest.json');
   if (!existsSync(manifest)) return;
-  const entries = JSON.parse(readFileSync(manifest, 'utf8')).assets || [];
+  let data;
+  try {
+    data = JSON.parse(readFileSync(manifest, 'utf8'));
+  } catch {
+    errors.push('assets/manifest.json: invalid JSON');
+    return;
+  }
+  const entries = Array.isArray(data?.assets) ? data.assets : [];
   let total = 0;
   for (const item of entries) {
+    if (!item || typeof item !== 'object') {
+      errors.push('assets/manifest.json: invalid entry');
+      continue;
+    }
     if (!/^[a-z0-9][a-z0-9/-]*$/.test(item.id || '')) errors.push(`bad asset id ${item.id}`);
     const rel = item.page || '';
     if (rel && !existsSync(path.join(root, rel))) errors.push(`${item.id}: missing page ${rel}`);
     const image = path.join(root, item.path || '');
     if (item.path && existsSync(image)) total += statSync(image).size;
-    for (const redaction of item.redactions || []) {
-      if (!REDACTION_REASONS.has(redaction.reason)) {
-        errors.push(`${item.id}: invalid redaction reason ${redaction.reason}`);
+    for (const redaction of Array.isArray(item.redactions) ? item.redactions : []) {
+      if (!redaction || !REDACTION_REASONS.has(redaction.reason)) {
+        errors.push(`${item.id}: invalid redaction reason ${redaction?.reason}`);
       }
     }
   }
@@ -87,24 +115,21 @@ export function checkSite(root) {
   const rootAbs = path.resolve(root);
   const pages = PAGE_DIRS.flatMap(dir => walk(path.join(rootAbs, dir)));
   for (const page of pages) {
-    const text = readFileSync(page, 'utf8');
+    const text = readFileSync(page, 'utf8').replace(/\r\n/g, '\n');
     const meta = frontmatter(text);
+    const rel = toPosix(path.relative(rootAbs, page));
     if (meta.translation !== 'false') {
-      const rel = path.relative(rootAbs, page).split(path.sep).join('/');
-      const mirror = rel.startsWith('en/')
-        ? path.join(rootAbs, rel.slice(3))
-        : path.join(rootAbs, 'en', rel);
-      if (!existsSync(mirror)) errors.push(`${rel}: missing language mirror`);
+      if (!existsCandidate(mirrorPath(rootAbs, rel))) errors.push(`${rel}: missing language mirror`);
     }
     const body = stripCode(text);
     for (const m of body.matchAll(/\]\(\s*(\/|\.\/)([^)\s"']*)/g)) {
       const link = `${m[1]}${m[2]}`;
       if (!targetExists(link, page, rootAbs)) {
-        errors.push(`${path.relative(rootAbs, page)}: broken link ${link}`);
+        errors.push(`${rel}: broken link ${link}`);
       }
     }
     if (LEGACY.test(body) && meta.allowLegacy !== 'true') {
-      errors.push(`${path.relative(rootAbs, page)}: banned legacy path`);
+      errors.push(`${rel}: banned legacy path`);
     }
   }
   checkManifest(rootAbs, errors);
