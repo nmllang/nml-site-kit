@@ -115,3 +115,9 @@ th {
 
 /* Contain the absolutely positioned accessible MathML inside each formula. */
 .arithmatex .katex { position: relative; }
+
+.md-typeset table:not([class]) {
+  background-color: var(--surface);
+  color: var(--text);
+}
+.md-typeset code { background-color: var(--surface-alt); color: var(--text); }
