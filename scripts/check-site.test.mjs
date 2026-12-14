@@ -83,3 +83,7 @@ test('CLI exits non-zero and reports violations', () => {
   assert.match(result.stderr, /missing language mirror/);
   rmSync(root, { recursive: true, force: true });
 });
+test('bare and parent paths, missing assets', () => {
+  const root = fixture({'docs/index.md':'---\ntranslation: false\n---\n[a](bad.md) [b](../gone.md)', 'assets/manifest.json':'{"assets":[{"id":"x","path":"missing.png"}]}'});
+  for (const needle of ['bad.md','gone.md','missing.png']) assert.ok(checkSite(root).some(x=>x.includes(needle)));
+});

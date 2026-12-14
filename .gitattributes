@@ -4,3 +4,4 @@
 *.txt text eol=lf
 *.mjs text eol=lf
 SOURCE_SHA text eol=lf
+assets/vendor/katex/** -text

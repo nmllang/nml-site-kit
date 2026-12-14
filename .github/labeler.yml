@@ -1,0 +1,25 @@
+docs:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "docs/**"
+          - "versions/**"
+          - "content/**"
+          - "**/*.md"
+
+scripts:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "scripts/**"
+
+site-kit:
+  - changed-files:
+      - any-glob-to-any-file:
+          - "site-kit.lock"
+          - "assets/**"
+          - "mkdocs/**"
+
+workflows:
+  - changed-files:
+      - any-glob-to-any-file:
+          - ".github/workflows/**"
+          - "workflows/**"

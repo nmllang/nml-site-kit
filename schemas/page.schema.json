@@ -1,0 +1,46 @@
+{
+  "type": "object",
+  "required": [
+    "id",
+    "title",
+    "status",
+    "updated",
+    "nml_version",
+    "canonical"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "canonical": {
+      "type": "string",
+      "minLength": 1
+    },
+    "nml_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "concept",
+        "stable"
+      ]
+    },
+    "updated": {
+      "type": "string",
+      "format": "date"
+    },
+    "translation": {
+      "type": "boolean"
+    },
+    "bilingual": {
+      "type": "boolean"
+    }
+  }
+}

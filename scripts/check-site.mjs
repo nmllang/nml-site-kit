@@ -90,6 +90,8 @@ function checkManifest(root, errors) {
     return;
   }
   const entries = Array.isArray(data?.assets) ? data.assets : [];
+  if (!Array.isArray(data?.assets)) errors.push('assets/manifest.json: expected assets array');
+  const ids = new Set();
   let total = 0;
   for (const item of entries) {
     if (!item || typeof item !== 'object') {
@@ -97,10 +99,25 @@ function checkManifest(root, errors) {
       continue;
     }
     if (!/^[a-z0-9][a-z0-9/-]*$/.test(item.id || '')) errors.push(`bad asset id ${item.id}`);
+    if (ids.has(item.id)) errors.push(`duplicate asset ${item.id}`);
+    ids.add(item.id);
+    for (const key of ['page','path','alt','caption','source','license']) {
+      if (!item[key]?.trim?.()) errors.push(`${item.id}: missing ${key}`);
+    }
+    if (!Array.isArray(item.redactions)) errors.push(`${item.id}: missing redactions`);
+    if (item.type === 'screenshot' && (!Array.isArray(item.markers) || item.markers.length < 3 || item.markers.length > 8)) errors.push(`${item.id}: expected 3–8 markers`);
     const rel = item.page || '';
     if (rel && !existsSync(path.join(root, rel))) errors.push(`${item.id}: missing page ${rel}`);
     const image = path.join(root, item.path || '');
-    if (item.path && existsSync(image)) total += statSync(image).size;
+    if (!item.path || !existsSync(image) || !statSync(image).isFile()) errors.push(`missing image ${item.path}`);
+    else total += statSync(image).size;
+    if (rel && existsSync(path.join(root,rel)) && statSync(path.join(root,rel)).isFile()) {
+      const page = path.join(root,rel);
+      const body = stripCode(readFileSync(page,'utf8'));
+      const embedded = [...body.matchAll(/!\[([^\]]*)\]\(([^)\s]+)/g)].some(([,alt,src]) =>
+        alt === item.alt && path.resolve(src.startsWith('/') ? root : path.dirname(page), src.replace(/^\//,'')) === image);
+      if (!embedded || !body.includes(item.caption)) errors.push(`${rel}: missing image or caption for ${item.id}`);
+    }
     for (const redaction of Array.isArray(item.redactions) ? item.redactions : []) {
       if (!redaction || !REDACTION_REASONS.has(redaction.reason)) {
         errors.push(`${item.id}: invalid redaction reason ${redaction?.reason}`);
@@ -122,10 +139,10 @@ export function checkSite(root) {
       if (!existsCandidate(mirrorPath(rootAbs, rel))) errors.push(`${rel}: missing language mirror`);
     }
     const body = stripCode(text);
-    for (const m of body.matchAll(/\]\(\s*(\/|\.\/)([^)\s"']*)/g)) {
-      const link = `${m[1]}${m[2]}`;
+    for (const m of body.matchAll(/(?:\]\(\s*|^\s*\[[^\]]+\]:\s*)([^)\s"']+)/gm)) {
+      const link = m[1];
       if (!targetExists(link, page, rootAbs)) {
-        errors.push(`${rel}: broken link ${link}`);
+        errors.push(`${rel}:${body.slice(0,m.index).split('\n').length}: broken link ${link}`);
       }
     }
     if (LEGACY.test(body) && meta.allowLegacy !== 'true') {

@@ -104,3 +104,9 @@ th {
 .md-typeset h3 {
   color: var(--text);
 }
+
+.spec-status { padding: .6rem 1rem; background: var(--surface-alt); border-left: 3px solid var(--brand); }
+.arithmatex .katex-display { overflow-x: auto; padding: .35em 0; }
+
+/* Contain the absolutely positioned accessible MathML inside each formula. */
+.arithmatex .katex { position: relative; }

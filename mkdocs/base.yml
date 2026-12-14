@@ -10,8 +10,10 @@ markdown_extensions:
   - fenced_code
 extra_css:
   - assets/css/spec.css
+  - assets/vendor/katex/katex.min.css
 extra_javascript:
-  - https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js
+  - assets/vendor/katex/katex.min.js
+  - assets/js/render-katex.js
   - assets/js/theme.js
 plugins:
   - search

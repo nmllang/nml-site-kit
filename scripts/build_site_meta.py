@@ -20,5 +20,6 @@ _spec.loader.exec_module(_module)
 
 build_meta = _module.build_meta
 parse_meta = _module.parse_meta
+pages = _module.pages
 
 __all__ = ["build_meta", "parse_meta"]

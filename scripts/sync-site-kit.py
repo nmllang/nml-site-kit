@@ -10,7 +10,7 @@ from pathlib import Path
 def source_sha(source: Path) -> str:
     try:
         return subprocess.check_output(
-            ["git", "-C", str(source), "rev-parse", "--short", "HEAD"],
+            ["git", "-C", str(source), "rev-parse", "HEAD"],
             text=True,
             stderr=subprocess.DEVNULL,
         ).strip()
@@ -36,6 +36,11 @@ def main() -> int:
     source = Path(__file__).resolve().parents[1]
     target = Path.cwd() / "site-kit"
     try:
+        lock = Path.cwd() / "site-kit.lock"
+        if "--local" not in sys.argv:
+            expected = lock.read_text().strip()
+            if len(expected) != 40 or expected != source_sha(source):
+                raise ValueError("site-kit.lock mismatch")
         sync(source, target)
     except (ValueError, OSError) as exc:
         print(f"sync-site-kit: {exc}", file=sys.stderr)
