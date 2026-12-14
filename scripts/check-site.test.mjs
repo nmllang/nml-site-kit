@@ -87,3 +87,14 @@ test('bare and parent paths, missing assets', () => {
   const root = fixture({'docs/index.md':'---\ntranslation: false\n---\n[a](bad.md) [b](../gone.md)', 'assets/manifest.json':'{"assets":[{"id":"x","path":"missing.png"}]}'});
   for (const needle of ['bad.md','gone.md','missing.png']) assert.ok(checkSite(root).some(x=>x.includes(needle)));
 });
+
+test('screenshot metadata, attribution and budget', () => {
+  const root = fixture({'docs/index.md':'---\ntranslation: false\n---\n', 'assets/a.png':Buffer.alloc(15*1024*1024+1)});
+  try {
+    const item = {id:'a',type:'screenshot',page:'docs/index.md',path:'assets/a.png',redactions:[{reason:'invalid'}]};
+    writeFileSync(path.join(root,'assets/manifest.json'),JSON.stringify({assets:[2,9].map(n=>({...item,markers:Array(n)}))}));
+    const errors=checkSite(root);
+    assert.equal(errors.filter(e=>e.includes('markers')).length,2);
+    for(const word of ['license','caption','duplicate','budget','invalid redaction','missing image or caption']) assert.ok(errors.some(e=>e.includes(word)),word);
+  } finally { rmSync(root,{recursive:true,force:true}); }
+});

@@ -64,6 +64,10 @@ try {
         await page.setViewportSize({width,height:850});
         await page.goto(base+route+'?theme='+(width===375?'dark':'light'));
         await page.evaluate(()=>document.fonts.ready);
+        if(width===375) {
+          const white = await page.locator('.md-typeset table:not([class])').evaluateAll(tables=>tables.some(t=>getComputedStyle(t).backgroundColor==='rgb(255, 255, 255)'));
+          assert.equal(white,false,`Light table in dark mode on ${file}`);
+        }
         if(math) await page.locator('.arithmatex').first().scrollIntoViewIfNeeded();
         await page.waitForFunction(()=>document.documentElement.scrollWidth === innerWidth,null,{timeout:3000}).catch(async()=>{
           console.log(await page.evaluate(()=>[...document.querySelectorAll('body *')].filter(e=>e.scrollWidth>e.clientWidth+25 && e.clientWidth>100).slice(0,12).map(e=>[e.tagName,e.className,e.clientWidth,e.scrollWidth,getComputedStyle(e).overflowX])));

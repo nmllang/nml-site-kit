@@ -95,6 +95,11 @@ td {
   border: 1px solid var(--hairline);
 }
 
+th,
+td {
+  background: var(--surface);
+}
+
 th {
   background: var(--surface-alt);
 }
