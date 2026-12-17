@@ -37,9 +37,10 @@
   --fs-h3: 18px;
   --fs-small: 14px;
 
-  /* 版心：门户正文栏宽；规范站阅读栏沿用同一量级 */
-  --measure: 46rem;
-  --page-max: 60rem;
+  /* 版心：正文栏宽与页面总宽。规范站三栏栅格也消费 --page-max，
+     两站正文因此落在同一量级，不会因各自硬编码而一边宽一边窄。 */
+  --measure: 52rem;
+  --page-max: 78rem;
   --radius: 4px;
 
   color-scheme: light;

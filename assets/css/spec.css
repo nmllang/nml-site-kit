@@ -2,7 +2,6 @@
    令牌来自 assets/css/tokens.css，门户与规范站共用；本文件只负责规范站的布局与排版。 */
 
 :root {
-  --md-grid-max-width: 72rem;
   --md-text-font: var(--font-sans);
   --md-code-font: var(--font-mono);
 
@@ -66,6 +65,12 @@
 html {
   background: var(--surface);
   font-size: 16px;
+}
+
+/* Material 简化主题把栅格宽度写死为 61rem，正文三栏里只剩 ~550px。
+   覆盖成与门户共享的页面总宽，让规范站正文回到同一量级。 */
+.md-grid {
+  max-width: var(--page-max);
 }
 
 /* ---------- 页眉：与门户同一套细线页眉 ---------- */
