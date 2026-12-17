@@ -1,11 +1,11 @@
 /* NML 门户布局层。令牌在 tokens.css，与规范站共用；这里只管门户自己的排版。 */
-body { max-width: var(--page-max); padding: 0 clamp(1.2rem,5vw,4rem); margin: auto; }
+body { max-width: var(--page-max); padding: 0 clamp(1.2rem,5vw,4rem); margin: auto;
+  font-family: var(--font-sans); font-size: var(--fs-body); line-height: var(--lh-body); color: var(--text); }
 header,footer { display:flex; justify-content:space-between; align-items:center; padding:1.3rem 0; border-bottom:1px solid var(--hairline); }
 .brand { font: bold 1.65rem var(--font-mono); letter-spacing:.06em; text-decoration:none; }
 main { max-width:var(--measure); margin:clamp(2.5rem,7vw,6rem) auto; }
-h1 { font-size:clamp(2.1rem,5vw,3.7rem); line-height:1.12; letter-spacing:-.035em; text-wrap:balance; }
-h1 + p { font-size:1.25rem; line-height:1.65; }
-h2 { font-size:1.32rem; margin:2.5rem 0 .6rem; padding-top:1.4rem; border-top:1px solid var(--hairline); }
+h1 { font-size:var(--fs-h1); line-height:1.16; letter-spacing:-.03em; text-wrap:balance; }
+h2 { font-size:var(--fs-h2); margin:2.4rem 0 .7rem; padding-top:1.2rem; border-top:1px solid var(--hairline); letter-spacing:-.015em; }
 pre { color:var(--code-fg); background:var(--code-bg); padding:1.5rem; line-height:1.7; border:0; }
 a { text-underline-offset:.22em; }
 a:focus-visible { outline:3px solid currentColor; outline-offset:4px; }

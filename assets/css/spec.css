@@ -61,8 +61,11 @@
   --md-footer-fg-color: var(--text-muted);
 }
 
+/* Material 在宽屏会把 html 根字号放大到 20px，导致本站所有 rem 比门户大 1.25 倍。
+   固定为 16px，让两站排版尺度一致（字号令牌本身也用 px 兜底）。 */
 html {
   background: var(--surface);
+  font-size: 16px;
 }
 
 /* ---------- 页眉：与门户同一套细线页眉 ---------- */
@@ -242,9 +245,15 @@ html {
   display: none;
 }
 
+body {
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+}
+
 .md-typeset {
-  font-size: 1rem;
-  line-height: 1.75;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
 }
 
 /* Material 默认标题用半透明黑，跟门户的纯色标题不一致 */
@@ -258,7 +267,7 @@ html {
 }
 
 .md-typeset h1 {
-  font-size: 2.5rem;
+  font-size: var(--fs-h1);
   font-weight: 700;
   letter-spacing: -.03em;
   line-height: 1.16;
@@ -267,7 +276,7 @@ html {
 
 .md-typeset h2 {
   border-top: 1px solid var(--hairline);
-  font-size: 1.45rem;
+  font-size: var(--fs-h2);
   font-weight: 700;
   letter-spacing: -.015em;
   margin: 2.4rem 0 .7rem;
@@ -275,14 +284,14 @@ html {
 }
 
 .md-typeset h3 {
-  font-size: 1.18rem;
+  font-size: var(--fs-h3);
   font-weight: 700;
   margin: 1.8rem 0 .5rem;
 }
 
 .md-typeset h4 {
   color: var(--text-muted);
-  font-size: 1rem;
+  font-size: var(--fs-body);
   font-weight: 700;
   margin: 1.5rem 0 .4rem;
 }

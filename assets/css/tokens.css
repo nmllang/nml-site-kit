@@ -28,6 +28,15 @@
   --font-sans: system-ui, -apple-system, "Segoe UI", "Noto Sans SC", "Microsoft YaHei", sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
 
+  /* 共享排版尺度：两站正文与标题用同一套值，避免各自放大。
+     字号用 px 表达，规避 Material 在宽屏把 html 根字号放大到 20px 的影响。 */
+  --fs-body: 16px;
+  --lh-body: 1.65;
+  --fs-h1: 38px;
+  --fs-h2: 22px;
+  --fs-h3: 18px;
+  --fs-small: 14px;
+
   /* 版心：门户正文栏宽；规范站阅读栏沿用同一量级 */
   --measure: 46rem;
   --page-max: 60rem;
