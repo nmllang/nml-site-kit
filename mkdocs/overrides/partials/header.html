@@ -1,0 +1,32 @@
+{#-
+  NML 共享页眉：与门户（nmllang.github.io）同一套品牌语言——
+  左侧等宽字标 NML + 站点范围标签，右侧搜索，全部用细线分隔。
+-#}
+<header class="md-header nml-header" data-md-component="header">
+  <nav class="md-header__inner nml-header__inner md-grid" aria-label="{{ lang.t('header') }}">
+    <a href="{{ config.extra.portal_url | default('https://nml-lang.org/') }}" class="nml-brand" aria-label="NML">NML</a>
+    <span class="nml-header__scope">{{ config.extra.scope | default(config.site_name) }}</span>
+    <label class="md-header__button md-icon" for="__drawer">
+      {% set icon = config.theme.icon.menu or "material/menu" %}
+      {% include ".icons/" ~ icon ~ ".svg" %}
+    </label>
+    {% if config.theme.palette %}
+      {% if not config.theme.palette is mapping %}
+        {% include "partials/palette.html" %}
+      {% endif %}
+    {% endif %}
+    {% if not config.theme.palette is mapping %}
+      {% include "partials/javascripts/palette.html" %}
+    {% endif %}
+    {% if "material/search" in config.plugins %}
+      {% set search = config.plugins["material/search"] | attr("config") %}
+      {% if search.enabled %}
+        <label class="md-header__button md-icon" for="__search">
+          {% set icon = config.theme.icon.search or "material/magnify" %}
+          {% include ".icons/" ~ icon ~ ".svg" %}
+        </label>
+        {% include "partials/search.html" %}
+      {% endif %}
+    {% endif %}
+  </nav>
+</header>

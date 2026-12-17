@@ -1,11 +1,12 @@
-body { max-width: 60rem; padding: 0 clamp(1.2rem,5vw,4rem); margin: auto; }
+/* NML 门户布局层。令牌在 tokens.css，与规范站共用；这里只管门户自己的排版。 */
+body { max-width: var(--page-max); padding: 0 clamp(1.2rem,5vw,4rem); margin: auto; }
 header,footer { display:flex; justify-content:space-between; align-items:center; padding:1.3rem 0; border-bottom:1px solid var(--hairline); }
-.brand { font: bold 1.65rem monospace; letter-spacing:.06em; text-decoration:none; }
-main { max-width:46rem; margin:clamp(2.5rem,7vw,6rem) auto; }
+.brand { font: bold 1.65rem var(--font-mono); letter-spacing:.06em; text-decoration:none; }
+main { max-width:var(--measure); margin:clamp(2.5rem,7vw,6rem) auto; }
 h1 { font-size:clamp(2.1rem,5vw,3.7rem); line-height:1.12; letter-spacing:-.035em; text-wrap:balance; }
 h1 + p { font-size:1.25rem; line-height:1.65; }
 h2 { font-size:1.32rem; margin:2.5rem 0 .6rem; padding-top:1.4rem; border-top:1px solid var(--hairline); }
-pre { color:#e0f4f3; background:#12353c; padding:1.5rem; line-height:1.7; border:0; }
+pre { color:var(--code-fg); background:var(--code-bg); padding:1.5rem; line-height:1.7; border:0; }
 a { text-underline-offset:.22em; }
 a:focus-visible { outline:3px solid currentColor; outline-offset:4px; }
 footer { font-size:.88rem; border-top:1px solid var(--hairline); flex-wrap:wrap; gap:1rem; }

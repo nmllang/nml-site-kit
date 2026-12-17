@@ -1,0 +1,117 @@
+/* NML 站点共享设计令牌。门户（nmllang.github.io）与规范站（nml-spec）引用同一份，
+   颜色、字体、栏宽、代码块配色都以此为唯一来源；各站只覆盖自己的布局层。 */
+
+:root {
+  --brand: #2f6feb;
+  --surface: #ffffff;
+  --surface-alt: #f6f8fa;
+  --hairline: #d8dee4;
+  --text: #1f2328;
+  --text-muted: #57606a;
+
+  /* 代码块：门户与规范站共用同一块深色底 */
+  --code-bg: #12353c;
+  --code-fg: #e0f4f3;
+  --code-hl-comment: #6f9a97;
+  --code-hl-constant: #b8e6df;
+  --code-hl-function: #cdeae7;
+  --code-hl-generic: #9fd6d1;
+  --code-hl-keyword: #7fd6d0;
+  --code-hl-name: #dcf2f0;
+  --code-hl-number: #f0c987;
+  --code-hl-operator: #a9e5d4;
+  --code-hl-punctuation: #9fc8c5;
+  --code-hl-special: #f0c987;
+  --code-hl-string: #a9e5d4;
+  --code-hl-variable: #d7efec;
+
+  --font-sans: system-ui, -apple-system, "Segoe UI", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+
+  /* 版心：门户正文栏宽；规范站阅读栏沿用同一量级 */
+  --measure: 46rem;
+  --page-max: 60rem;
+  --radius: 4px;
+
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --brand: #6ea8ff;
+    --surface: #0d1117;
+    --surface-alt: #161b22;
+    --hairline: #30363d;
+    --text: #e6edf3;
+    --text-muted: #8b949e;
+
+    --code-bg: #0b2f36;
+    --code-fg: #d5ece9;
+    --code-hl-comment: #5c8a87;
+    --code-hl-constant: #a9ded7;
+    --code-hl-function: #c3e6e2;
+    --code-hl-generic: #8fcac5;
+    --code-hl-keyword: #6fd0c9;
+    --code-hl-name: #d2ecea;
+    --code-hl-number: #e5bd7c;
+    --code-hl-operator: #9adcd2;
+    --code-hl-punctuation: #8bb4b1;
+    --code-hl-special: #e5bd7c;
+    --code-hl-string: #9adcd2;
+    --code-hl-variable: #cbe8e5;
+
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --brand: #6ea8ff;
+  --surface: #0d1117;
+  --surface-alt: #161b22;
+  --hairline: #30363d;
+  --text: #e6edf3;
+  --text-muted: #8b949e;
+
+  --code-bg: #0b2f36;
+  --code-fg: #d5ece9;
+  --code-hl-comment: #5c8a87;
+  --code-hl-constant: #a9ded7;
+  --code-hl-function: #c3e6e2;
+  --code-hl-generic: #8fcac5;
+  --code-hl-keyword: #6fd0c9;
+  --code-hl-name: #d2ecea;
+  --code-hl-number: #e5bd7c;
+  --code-hl-operator: #9adcd2;
+  --code-hl-punctuation: #8bb4b1;
+  --code-hl-special: #e5bd7c;
+  --code-hl-string: #9adcd2;
+  --code-hl-variable: #cbe8e5;
+
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  --brand: #2f6feb;
+  --surface: #ffffff;
+  --surface-alt: #f6f8fa;
+  --hairline: #d8dee4;
+  --text: #1f2328;
+  --text-muted: #57606a;
+
+  --code-bg: #12353c;
+  --code-fg: #e0f4f3;
+  --code-hl-comment: #6f9a97;
+  --code-hl-constant: #b8e6df;
+  --code-hl-function: #cdeae7;
+  --code-hl-generic: #9fd6d1;
+  --code-hl-keyword: #7fd6d0;
+  --code-hl-name: #dcf2f0;
+  --code-hl-number: #f0c987;
+  --code-hl-operator: #a9e5d4;
+  --code-hl-punctuation: #9fc8c5;
+  --code-hl-special: #f0c987;
+  --code-hl-string: #a9e5d4;
+  --code-hl-variable: #d7efec;
+
+  color-scheme: light;
+}

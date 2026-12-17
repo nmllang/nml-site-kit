@@ -2,6 +2,15 @@ site_name: NML Specification
 theme:
   name: material
   features: [navigation.tabs, navigation.top, search.highlight]
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: white
+      accent: blue
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: black
+      accent: blue
 markdown_extensions:
   - attr_list
   - pymdownx.arithmatex:
@@ -9,6 +18,7 @@ markdown_extensions:
   - pymdownx.superfences
   - fenced_code
 extra_css:
+  - assets/css/tokens.css
   - assets/css/spec.css
   - assets/vendor/katex/katex.min.css
 extra_javascript:

@@ -1,123 +1,395 @@
-/* NML 规范站点共享样式。颜色由主题脚本（?theme=）或系统偏好驱动。 */
+/* NML 规范站皮肤：把 MkDocs Material 重绘成与门户一致的品牌语言（细线、留白、无框架感）。
+   令牌来自 assets/css/tokens.css，门户与规范站共用；本文件只负责规范站的布局与排版。 */
+
 :root {
-  --brand: #2f6feb;
-  --surface: #ffffff;
-  --surface-alt: #f6f8fa;
-  --hairline: #d8dee4;
-  --text: #1f2328;
-  --text-muted: #57606a;
-  color-scheme: light;
+  --md-grid-max-width: 72rem;
+  --md-text-font: var(--font-sans);
+  --md-code-font: var(--font-mono);
+
+  --md-default-bg-color: var(--surface);
+  --md-default-fg-color: var(--text);
+  --md-default-fg-color--light: var(--text-muted);
+  --md-default-fg-color--lighter: var(--text-muted);
+
+  --md-primary-fg-color: var(--surface);
+  --md-primary-fg-color--light: var(--surface);
+  --md-primary-fg-color--dark: var(--surface);
+  --md-primary-bg-color: var(--text);
+  --md-accent-fg-color: var(--brand);
+  --md-accent-fg-color--transparent: transparent;
+
+  --md-typeset-a-color: var(--brand);
+  --md-code-fg-color: var(--code-fg);
+  --md-code-bg-color: var(--code-bg);
+  --md-border-color: var(--hairline);
+
+  --md-code-hl-color: var(--code-fg);
+  --md-code-hl-comment-color: var(--code-hl-comment);
+  --md-code-hl-constant-color: var(--code-hl-constant);
+  --md-code-hl-function-color: var(--code-hl-function);
+  --md-code-hl-generic-color: var(--code-hl-generic);
+  --md-code-hl-keyword-color: var(--code-hl-keyword);
+  --md-code-hl-name-color: var(--code-hl-name);
+  --md-code-hl-number-color: var(--code-hl-number);
+  --md-code-hl-operator-color: var(--code-hl-operator);
+  --md-code-hl-punctuation-color: var(--code-hl-punctuation);
+  --md-code-hl-special-color: var(--code-hl-special);
+  --md-code-hl-string-color: var(--code-hl-string);
+  --md-code-hl-variable-color: var(--code-hl-variable);
+
+  --md-footer-bg-color: var(--surface);
+  --md-footer-fg-color: var(--text-muted);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --brand: #6ea8ff;
-    --surface: #0d1117;
-    --surface-alt: #161b22;
-    --hairline: #30363d;
-    --text: #e6edf3;
-    --text-muted: #8b949e;
-    color-scheme: dark;
-  }
-}
-
-:root[data-theme="dark"] {
-  --brand: #6ea8ff;
-  --surface: #0d1117;
-  --surface-alt: #161b22;
-  --hairline: #30363d;
-  --text: #e6edf3;
-  --text-muted: #8b949e;
-  color-scheme: dark;
-}
-
-:root[data-theme="light"] {
-  --brand: #2f6feb;
-  --surface: #ffffff;
-  --surface-alt: #f6f8fa;
-  --hairline: #d8dee4;
-  --text: #1f2328;
-  --text-muted: #57606a;
-  color-scheme: light;
+/* Material 的明暗两套方案各带一套背景变量，这里改回共享令牌，
+   保证规范站的明暗与门户的明暗来自同一份定义。 */
+[data-md-color-scheme="default"],
+[data-md-color-scheme="slate"] {
+  --md-default-bg-color: var(--surface);
+  --md-default-fg-color: var(--text);
+  --md-default-fg-color--light: var(--text-muted);
+  --md-default-fg-color--lighter: var(--text-muted);
+  --md-primary-fg-color: var(--surface);
+  --md-primary-fg-color--light: var(--surface);
+  --md-primary-fg-color--dark: var(--surface);
+  --md-primary-bg-color: var(--text);
+  --md-accent-fg-color: var(--brand);
+  --md-typeset-a-color: var(--brand);
+  --md-code-fg-color: var(--code-fg);
+  --md-code-bg-color: var(--code-bg);
+  --md-footer-bg-color: var(--surface);
+  --md-footer-fg-color: var(--text-muted);
 }
 
 html {
   background: var(--surface);
 }
 
-body {
-  margin: 0;
+/* ---------- 页眉：与门户同一套细线页眉 ---------- */
+
+.md-header {
   background: var(--surface);
-  color: var(--text);
-  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-  line-height: 1.6;
+  border-bottom: 1px solid var(--hairline);
+  box-shadow: none;
 }
 
-a {
+/* 自己控制页眉排布，不再依赖 Material 的栅格（窄窗口会挤成一团） */
+.nml-header__inner {
+  align-items: center;
+  display: flex;
+  gap: .7rem;
+  height: 3.1rem;
+  margin: 0;
+  max-width: none;
+  padding: 0 clamp(.8rem, 3vw, 2rem);
+}
+
+.nml-brand {
+  color: var(--brand);
+  flex: 0 0 auto;
+  font: 700 1.22rem/1 var(--font-mono);
+  letter-spacing: .08em;
+  text-decoration: none;
+}
+
+/* 范围标签与字标之间用一根细线分开 */
+.nml-header__scope {
+  border-left: 1px solid var(--hairline);
+  color: var(--text-muted);
+  flex: 0 0 auto;
+  font-size: .84rem;
+  letter-spacing: .02em;
+  padding-left: .8rem;
+}
+
+.md-header__button.md-icon {
+  color: var(--text-muted);
+  flex: 0 0 auto;
+  margin: 0 .1rem;
+}
+
+.md-header__button.md-icon:hover {
+  color: var(--text);
+}
+
+/* 搜索框：细线输入框，不用 Material 的实心灰底 */
+
+.nml-header__inner .md-search {
+  flex: 0 1 auto;
+  margin-left: auto;
+  min-width: 0;
+}
+
+.nml-header__inner .md-search__form {
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  padding: 0 .5rem;
+}
+
+.nml-header__inner .md-search__form:hover {
+  border-color: var(--text-muted);
+}
+
+.nml-header__inner .md-search__input {
+  color: var(--text);
+  font-size: .8rem;
+}
+
+.nml-header__inner .md-search__input::placeholder {
+  color: var(--text-muted);
+}
+
+.nml-header__inner .md-search__icon {
+  color: var(--text-muted);
+}
+
+/* 宽屏才给搜索框固定宽度；窄屏交回 Material 的折叠行为，避免横向溢出 */
+@media screen and (min-width: 76.234375em) {
+  .nml-header__inner .md-search {
+    flex: 0 0 auto;
+    width: 13rem;
+  }
+
+  .nml-header__inner .md-search__form {
+    height: 1.9rem;
+  }
+}
+
+/* 展开搜索时交回 Material 默认排布 */
+.md-search__form:focus-within {
+  height: auto;
+  padding: 0;
+}
+
+/* ---------- 侧栏与目录 ---------- */
+
+.md-sidebar {
+  background: var(--surface);
+  border-right: 1px solid var(--hairline);
+}
+
+/* 右侧目录抽屉不加边框，页面边缘保持干净 */
+.md-sidebar--secondary {
+  border-right: none;
+}
+
+.md-sidebar__title {
+  background: var(--surface);
+}
+
+.md-sidebar__title > label {
+  color: var(--text-muted);
+}
+
+.md-nav__title {
+  color: var(--text-muted);
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+}
+
+/* 桌面端隐藏侧栏里的站点名，页眉已经写了 NML + 范围标签 */
+@media screen and (min-width: 76.25em) {
+  .md-sidebar--primary .md-nav__title {
+    display: none;
+  }
+}
+
+.md-nav__link {
+  color: var(--text-muted);
+  font-size: .8rem;
+}
+
+.md-nav__link:hover {
+  color: var(--text);
+}
+
+.md-nav__link--active,
+.md-nav__item--active > .md-nav__link {
+  color: var(--brand);
+  font-weight: 600;
+}
+
+.md-nav__item--active > .md-nav__link > .md-nav__icon {
   color: var(--brand);
 }
 
-hr {
+.md-toc {
+  font-size: .76rem;
+}
+
+.md-toc__link {
+  color: var(--text-muted);
+}
+
+.md-toc__link:hover {
+  color: var(--text);
+}
+
+.md-toc__link--active {
+  color: var(--brand);
+  font-weight: 600;
+}
+
+/* ---------- 正文 ---------- */
+
+.md-content {
+  padding-top: 1.4rem;
+}
+
+.md-content__inner::before {
+  display: none;
+}
+
+.md-typeset {
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+/* Material 默认标题用半透明黑，跟门户的纯色标题不一致 */
+.md-typeset h1,
+.md-typeset h2,
+.md-typeset h3,
+.md-typeset h4,
+.md-typeset h5,
+.md-typeset h6 {
+  color: var(--text);
+}
+
+.md-typeset h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  letter-spacing: -.03em;
+  line-height: 1.16;
+  margin: 0 0 1.1rem;
+}
+
+.md-typeset h2 {
+  border-top: 1px solid var(--hairline);
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: -.015em;
+  margin: 2.4rem 0 .7rem;
+  padding-top: 1.2rem;
+}
+
+.md-typeset h3 {
+  font-size: 1.18rem;
+  font-weight: 700;
+  margin: 1.8rem 0 .5rem;
+}
+
+.md-typeset h4 {
+  color: var(--text-muted);
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 1.5rem 0 .4rem;
+}
+
+.md-typeset a {
+  text-underline-offset: .22em;
+}
+
+.md-typeset a:focus-visible,
+.nml-brand:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+}
+
+/* 行内代码与代码块：与门户同一块深色底 */
+
+.md-typeset code {
+  background: var(--surface-alt);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  color: var(--text);
+  font-size: .85em;
+  padding: .1em .3em;
+}
+
+.md-typeset pre,
+.md-typeset pre > code {
+  background: var(--code-bg);
   border: 0;
+}
+
+.md-typeset pre {
+  border-radius: var(--radius);
+  padding: 1rem 1.15rem;
+}
+
+.md-typeset pre > code {
+  color: var(--code-fg);
+  font-size: .82rem;
+  line-height: 1.7;
+  padding: 0;
+}
+
+.md-typeset .highlight {
+  background: var(--code-bg);
+  border-radius: var(--radius);
+}
+
+/* 表格：只用细线，不做重底色 */
+
+.md-typeset table:not([class]) {
+  border-collapse: collapse;
+  font-size: .92rem;
+}
+
+.md-typeset table:not([class]) th {
+  background: var(--surface-alt);
+  font-weight: 600;
+}
+
+.md-typeset table:not([class]) th,
+.md-typeset table:not([class]) td {
+  border-bottom: 1px solid var(--hairline);
+  padding: .5rem .7rem;
+}
+
+.md-typeset table:not([class]) tr:hover {
+  background: var(--surface-alt);
+}
+
+/* 引用与提示块 */
+
+.md-typeset blockquote {
+  border-left: 2px solid var(--hairline);
+  color: var(--text-muted);
+  padding-left: 1rem;
+}
+
+/* 状态横幅 */
+
+.spec-status {
+  background: var(--surface-alt);
+  border-left: 3px solid var(--brand);
+  color: var(--text-muted);
+  font-size: .84rem;
+  padding: .55rem .9rem;
+}
+
+/* KaTeX：公式块允许横向滚动 */
+
+.arithmatex .katex-display {
+  overflow-x: auto;
+  padding: .35em 0;
+}
+
+.arithmatex .katex {
+  position: relative;
+}
+
+/* ---------- 页脚 ---------- */
+
+.md-footer {
+  background: var(--surface);
   border-top: 1px solid var(--hairline);
 }
 
-code,
-pre {
-  background: var(--surface-alt);
-  border: 1px solid var(--hairline);
-  border-radius: 4px;
+.md-footer-meta {
+  color: var(--text-muted);
+  font-size: .84rem;
 }
-
-code {
-  padding: 0.1em 0.3em;
-}
-
-pre {
-  padding: 0.8em 1em;
-  overflow-x: auto;
-}
-
-pre code {
-  padding: 0;
-  border: 0;
-  background: transparent;
-}
-
-table {
-  width: 100%;
-  border-collapse: collapse;
-}
-
-th,
-td {
-  padding: 0.4em 0.6em;
-  border: 1px solid var(--hairline);
-}
-
-th,
-td {
-  background: var(--surface);
-}
-
-th {
-  background: var(--surface-alt);
-}
-
-.md-typeset h1,
-.md-typeset h2,
-.md-typeset h3 {
-  color: var(--text);
-}
-
-.spec-status { padding: .6rem 1rem; background: var(--surface-alt); border-left: 3px solid var(--brand); }
-.arithmatex .katex-display { overflow-x: auto; padding: .35em 0; }
-
-/* Contain the absolutely positioned accessible MathML inside each formula. */
-.arithmatex .katex { position: relative; }
-
-.md-typeset table:not([class]) {
-  background-color: var(--surface);
-  color: var(--text);
-}
-.md-typeset code { background-color: var(--surface-alt); color: var(--text); }
