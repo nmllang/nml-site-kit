@@ -38,9 +38,10 @@
   --fs-small: 14px;
 
   /* 版心：正文栏宽与页面总宽。规范站三栏栅格也消费 --page-max，
-     两站正文因此落在同一量级，不会因各自硬编码而一边宽一边窄。 */
-  --measure: 52rem;
-  --page-max: 78rem;
+     两站正文因此落在同一量级，不会因各自硬编码而一边宽一边窄。
+     宽屏下正文可用到 68rem，页面铺到 88rem，避免屏幕越宽留白越多。 */
+  --measure: 68rem;
+  --page-max: 88rem;
   --radius: 4px;
 
   color-scheme: light;
