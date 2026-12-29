@@ -6,6 +6,7 @@
   <nav class="md-header__inner nml-header__inner md-grid" aria-label="{{ lang.t('header') }}">
     <a href="{{ config.extra.portal_url | default('https://nml-lang.org/') }}" class="nml-brand" aria-label="NML">NML</a>
     <span class="nml-header__scope">{{ config.extra.scope | default(config.site_name) }}</span>
+    <div class="md-header__topic" data-md-component="header-topic"></div>
     <label class="md-header__button md-icon" for="__drawer">
       {% set icon = config.theme.icon.menu or "material/menu" %}
       {% include ".icons/" ~ icon ~ ".svg" %}

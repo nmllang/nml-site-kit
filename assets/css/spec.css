@@ -110,6 +110,17 @@ html {
   padding-left: .8rem;
 }
 
+/* 版本选择器挂载在自定义页眉中，避免 Material 的绝对定位覆盖字标 */
+.nml-header__inner .md-header__topic {
+  margin-left: .3rem;
+  position: static;
+}
+
+.nml-header__inner .md-version__current {
+  color: var(--text-muted);
+  margin-left: 0;
+}
+
 .md-header__button.md-icon {
   color: var(--text-muted);
   flex: 0 0 auto;
