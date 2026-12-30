@@ -46,3 +46,7 @@ npx playwright install chromium
 ```
 
 `check-site.mjs` checks source files, `build-site-meta.py` validates pages and generates indexes, and `check-output.py` compares final output. `tests/rendered.spec.mjs` accepts the site output directory and an optional screenshot directory. KaTeX assets come from version-pinned npm packages and retain their distribution licenses; regenerate the associated checksums when updating them.
+
+## License
+
+Copyright (c) 2026 NewtonRank (理秩科技). Code, scripts, and templates in this repository are licensed under the [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0); see [LICENSE](LICENSE) and [NOTICE](NOTICE). Documentation text originating from the NML specification and book remains under CC BY 4.0, and third-party assets (such as KaTeX, MIT) retain their respective licenses.

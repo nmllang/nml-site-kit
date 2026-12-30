@@ -46,3 +46,7 @@ npx playwright install chromium
 ```
 
 `check-site.mjs` 检查源文件，`build-site-meta.py` 校验页面并生成索引，`check-output.py` 比对最终产物。`tests/rendered.spec.mjs` 接受站点输出目录和可选截图目录。KaTeX 资源来自锁定版本的 npm 包，保留发行许可，更新时一起重建以下摘要。
+
+## 许可证
+
+版权所有 (c) 2026 NewtonRank (理秩科技)。本仓库的代码、脚本与模板采用 [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0)，见 [LICENSE](LICENSE) 与 [NOTICE](NOTICE)。引自 NML 规范与书稿的文档正文仍适用 CC BY 4.0；第三方资源（如 KaTeX，MIT）保留各自原许可。
